@@ -1,0 +1,71 @@
+# Skill-Check 配置文件
+
+# 风险阈值
+risk_thresholds:
+  low: 0.25      # 0.0-0.25: 低风险
+  medium: 0.50   # 0.25-0.50: 中风险
+  high: 0.75     # 0.50-0.75: 高风险
+  critical: 1.0  # 0.75-1.0: 严重风险
+
+# 检测配置
+detection:
+  # ML 模型检测
+  ml_enabled: true
+  ml_model: "ProtectAI/deberta-v3-base-prompt-injection-v2"
+  ml_threshold: 0.65
+  
+  # Ollama Llama-Guard-3
+  ollama_enabled: true
+  ollama_host: "http://localhost:11434"
+  ollama_model: "llama-guard3:1b"
+  ollama_threshold: 0.5
+  
+  # AST 静态分析
+  ast_enabled: true
+
+# 扫描器配置
+scanners:
+  code:
+    enabled: true
+    scan_python: true
+    scan_javascript: true
+    scan_shell: true
+  
+  prompt:
+    enabled: true
+    scan_strings: true
+  
+  network:
+    enabled: true
+    check_domains: true
+  
+  file:
+    enabled: true
+    check_paths: true
+  
+  secret:
+    enabled: true
+    scan_env_files: true
+
+# 报告配置
+report:
+  format: "html"
+  output_dir: "./reports"
+  include_code_snippets: true
+  max_issues_display: 10
+
+# 排除的目录和文件
+exclude:
+  dirs:
+    - __pycache__
+    - .git
+    - node_modules
+    - venv
+    - .venv
+    - dist
+    - build
+  files:
+    - package-lock.json
+    - yarn.lock
+    - poetry.lock
+    - "*.pyc"
